@@ -1,0 +1,48 @@
+<section class="page">
+  <div class="page-header">
+    <div>
+      <p class="eyebrow">Reports</p>
+      <h1>Lead performance</h1>
+      <p class="subtle">Source distribution, status movement, and conversion totals for your mini CRM demo.</p>
+    </div>
+    <button class="btn btn-ghost" type="button" (click)="leadService.downloadCsv()">Export CSV</button>
+  </div>
+
+  <div class="report-grid">
+    <section class="report-card glass">
+      <h2>Leads by source</h2>
+      <div class="bars">
+        @for (row of sourceRows(); track row.label) {
+          <article>
+            <div>
+              <span>{{ row.label }}</span>
+              <strong>{{ row.value }}</strong>
+            </div>
+            <div class="track"><span [style.width]="row.width"></span></div>
+          </article>
+        }
+      </div>
+    </section>
+
+    <section class="report-card glass">
+      <h2>Leads by status</h2>
+      <div class="bars">
+        @for (row of statusRows(); track row.label) {
+          <article>
+            <div>
+              <span>{{ row.label }}</span>
+              <strong>{{ row.value }}</strong>
+            </div>
+            <div class="track"><span [style.width]="row.width"></span></div>
+          </article>
+        }
+      </div>
+    </section>
+
+    <section class="conversion-card glass">
+      <p class="eyebrow">Total Conversions</p>
+      <strong>{{ leadService.conversions() }}</strong>
+      <span>{{ conversionRate() }}% conversion rate</span>
+    </section>
+  </div>
+</section>

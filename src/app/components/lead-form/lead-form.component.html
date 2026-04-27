@@ -1,0 +1,85 @@
+<section class="page">
+  <div class="page-header">
+    <div>
+      <p class="eyebrow">{{ isEditMode ? 'Edit Lead' : 'Add Lead' }}</p>
+      <h1>{{ isEditMode ? 'Update lead details' : 'Create a qualified lead' }}</h1>
+      <p class="subtle">Capture source, status, and notes so follow-up context stays attached to the client.</p>
+    </div>
+    <a class="btn btn-ghost" routerLink="/leads">Back to Leads</a>
+  </div>
+
+  @if (isEditMode && !currentLead()) {
+    <section class="missing glass">
+      <h2>Lead not found</h2>
+      <p class="subtle">The selected lead may have been removed.</p>
+      <a class="btn btn-primary" routerLink="/leads">Open Leads</a>
+    </section>
+  } @else {
+    <form class="lead-form glass" [formGroup]="form" (ngSubmit)="submit()">
+      <div class="form-grid">
+        <label class="field">
+          <span>Full Name</span>
+          <input type="text" formControlName="fullName" />
+          @if (hasError('fullName')) {
+            <small class="error">Enter at least 3 characters.</small>
+          }
+        </label>
+
+        <label class="field">
+          <span>Email</span>
+          <input type="email" formControlName="email" />
+          @if (hasError('email')) {
+            <small class="error">Enter a valid email address.</small>
+          }
+        </label>
+
+        <label class="field">
+          <span>Phone</span>
+          <input type="tel" formControlName="phone" />
+          @if (hasError('phone')) {
+            <small class="error">Enter a valid phone number.</small>
+          }
+        </label>
+
+        <label class="field">
+          <span>Company</span>
+          <input type="text" formControlName="company" />
+          @if (hasError('company')) {
+            <small class="error">Company is required.</small>
+          }
+        </label>
+
+        <label class="field">
+          <span>Source</span>
+          <select formControlName="source">
+            @for (source of sources; track source) {
+              <option [value]="source">{{ source }}</option>
+            }
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Status</span>
+          <select formControlName="status">
+            @for (status of statuses; track status) {
+              <option [value]="status">{{ status }}</option>
+            }
+          </select>
+        </label>
+
+        <label class="field full">
+          <span>Notes / Follow-up</span>
+          <textarea formControlName="notes"></textarea>
+          @if (hasError('notes')) {
+            <small class="error">Add follow-up notes.</small>
+          }
+        </label>
+      </div>
+
+      <div class="form-actions">
+        <a class="btn btn-ghost" routerLink="/leads">Cancel</a>
+        <button class="btn btn-primary" type="submit">{{ isEditMode ? 'Save Changes' : 'Add Lead' }}</button>
+      </div>
+    </form>
+  }
+</section>

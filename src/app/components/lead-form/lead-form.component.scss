@@ -1,0 +1,28 @@
+.lead-form,
+.missing {
+  border-radius: 8px;
+  padding: 24px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.missing {
+  display: grid;
+  gap: 14px;
+  max-width: 520px;
+}
+
+.missing .btn {
+  width: max-content;
+}
+
+@media (max-width: 720px) {
+  .form-actions {
+    display: grid;
+  }
+}

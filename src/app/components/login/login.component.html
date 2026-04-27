@@ -1,0 +1,31 @@
+<main class="login-page">
+  <section class="login-card glass">
+    <div class="brand-mark">CL</div>
+    <h1>Client Lead Management</h1>
+    <p class="subtle">A polished mini CRM for tracking prospects, follow-ups, and conversions.</p>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <label class="field">
+        <span>Username</span>
+        <input type="text" formControlName="username" autocomplete="username" />
+      </label>
+
+      <label class="field">
+        <span>Password</span>
+        <input type="password" formControlName="password" autocomplete="current-password" />
+      </label>
+
+      @if (loginError) {
+        <p class="error">{{ loginError }}</p>
+      }
+
+      <button class="btn btn-primary" type="submit">Login to CRM</button>
+    </form>
+
+    <div class="demo-strip">
+      <span>Demo</span>
+      <strong>admin</strong>
+      <strong>admin123</strong>
+    </div>
+  </section>
+</main>

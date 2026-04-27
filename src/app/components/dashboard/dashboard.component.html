@@ -1,0 +1,47 @@
+<section class="page">
+  <div class="page-header">
+    <div>
+      <p class="eyebrow">CRM Overview</p>
+      <h1>Sales pipeline dashboard</h1>
+      <p class="subtle">Track lead momentum, recent activity, and conversion health from one focused workspace.</p>
+    </div>
+    <a class="btn btn-primary" routerLink="/leads/add">Create Lead</a>
+  </div>
+
+  <div class="stats-grid">
+    @for (stat of stats(); track stat.label) {
+      <article class="stat-card glass" [class]="stat.tone">
+        <span>{{ stat.label }}</span>
+        <strong>{{ stat.value }}</strong>
+      </article>
+    }
+  </div>
+
+  <div class="dashboard-grid">
+    <section class="panel glass">
+      <div class="panel-title">
+        <h2>Recent leads</h2>
+        <a routerLink="/leads">View all</a>
+      </div>
+
+      <div class="lead-stack">
+        @for (lead of recentLeads(); track lead.id) {
+          <article>
+            <div>
+              <strong>{{ lead.fullName }}</strong>
+              <small>{{ lead.company }} · {{ lead.source }}</small>
+            </div>
+            <span class="status-pill status-{{ lead.status }}">{{ lead.status }}</span>
+          </article>
+        }
+      </div>
+    </section>
+
+    <section class="panel glass spotlight">
+      <p class="eyebrow">Conversion Focus</p>
+      <h2>{{ leadService.convertedLeads() }} closed opportunities</h2>
+      <p class="subtle">Keep contacted leads warm with notes and follow-up context before they cool off.</p>
+      <a class="btn btn-ghost" routerLink="/reports">Open Reports</a>
+    </section>
+  </div>
+</section>

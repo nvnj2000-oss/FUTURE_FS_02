@@ -1,0 +1,23 @@
+<aside class="sidebar glass">
+  <a class="brand" routerLink="/dashboard">
+    <span>CL</span>
+    <div>
+      <strong>ClientLead</strong>
+      <small>Mini CRM</small>
+    </div>
+  </a>
+
+  <nav>
+    @for (link of links; track link.route) {
+      <a [routerLink]="link.route" routerLinkActive="active">
+        <span class="icon">{{ link.icon }}</span>
+        {{ link.label }}
+      </a>
+    }
+  </nav>
+
+  <button class="logout" type="button" (click)="logout()">
+    <span class="icon">Q</span>
+    Logout
+  </button>
+</aside>
